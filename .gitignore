@@ -1,0 +1,26 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 环境变量与密钥
+.env
+*.pem
+*.key
+
+# 缓存与临时输出
+.pytest_cache/
+.mypy_cache/
+runs/
+logs/
+*.log
+
+# 注意：题目要求提交的模型权重、ELF、测试预测文件等请勿在此忽略。
