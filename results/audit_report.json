@@ -1,0 +1,72 @@
+{
+  "train": {
+    "images": 5910,
+    "label_files": 5910,
+    "boxes": 18959,
+    "images_without_boxes": 0,
+    "bad_label_lines": 0,
+    "boxes_per_image": {
+      "mean": 3.208,
+      "median": 2.0,
+      "min": 1,
+      "max": 58,
+      "images_gt_20_boxes": 30
+    },
+    "per_class_boxes": {
+      "Bicycle": 894,
+      "Boat": 1111,
+      "Bottle": 1277,
+      "Bus": 565,
+      "Car": 2338,
+      "Cat": 727,
+      "Chair": 1900,
+      "Cup": 1323,
+      "Dog": 814,
+      "Motorbike": 857,
+      "People": 5966,
+      "Table": 1187
+    },
+    "tiny_boxes_w_or_h_lt_0.01": 0,
+    "large_boxes_area_gt_0.5": 733,
+    "boxes_touching_border": 147,
+    "same_class_overlap_iou_ge_0.85_pairs": 0
+  },
+  "val": {
+    "images": 733,
+    "label_files": 733,
+    "boxes": 2725,
+    "images_without_boxes": 0,
+    "bad_label_lines": 0,
+    "boxes_per_image": {
+      "mean": 3.718,
+      "median": 2,
+      "min": 1,
+      "max": 42,
+      "images_gt_20_boxes": 7
+    },
+    "per_class_boxes": {
+      "Bicycle": 127,
+      "Boat": 156,
+      "Bottle": 174,
+      "Bus": 77,
+      "Car": 352,
+      "Cat": 91,
+      "Chair": 299,
+      "Cup": 205,
+      "Dog": 102,
+      "Motorbike": 114,
+      "People": 866,
+      "Table": 162
+    },
+    "tiny_boxes_w_or_h_lt_0.01": 2,
+    "large_boxes_area_gt_0.5": 103,
+    "boxes_touching_border": 114,
+    "same_class_overlap_iou_ge_0.85_pairs": 0
+  },
+  "test": {
+    "images": 715,
+    "sample_submission_rows": 715,
+    "image_ids_match_sample_order": true,
+    "ground_truth_labels": "hidden (not provided)"
+  }
+}
