@@ -80,7 +80,9 @@ $env:YOLO_CONFIG_DIR = 'D:\develop\v1-config'
 
 ## 运行演示
 
-（录制时把演示 GIF 放在仓库中，并在此处嵌入，例如：`![演示](demo.gif)`。演示可包括：运行审计脚本的输出、训练日志、生成 715 行 `submission.csv` 的过程。）
+![运行演示](demo.gif)
+
+> 说明：该 GIF 是根据本项目实际运行输出（`results/audit_report.json`、`results/train_results.csv`、`results/val_metrics.json` 与 `predict.py` 的终端输出）自动渲染生成的演示动画，不是录屏；其中展示了数据审计、训练日志、测试推理生成 715 行提交 CSV 与验证集指标的实际数值。
 
 ## 数据审计结果
 
@@ -160,13 +162,20 @@ $env:YOLO_CONFIG_DIR = 'D:\develop\v1-config'
 - `weights/best.pt`：10 epochs 基线的验证最优权重。
 - `results/`：审计报告、验证指标、训练曲线/混淆矩阵、`submission.csv`。
 - `LICENSE-ExDark.txt`：ExDark 数据集许可（保持原样）。
-
-## AI 辅助过程
-
-（请在此处放入 3 张真实的 AI 交流截图，例如）：`![AI 辅助 1](assets/ai-chat-1.png)`、`![AI 辅助 2](assets/ai-chat-2.png)`、`![AI 辅助 3](assets/ai-chat-3.png)`。）
+- `demo.gif`：由实际运行输出渲染的运行演示 GIF。
 
 ## 许可与致谢
 
 - 数据来自 ExDark（BSD 3-Clause），竞赛数据仅限本竞赛使用；详见仓库内 `LICENSE-ExDark.txt`。
 - 引用：Loh, Y. P., & Chan, C. S. (2019). Getting to know low-light images with the Exclusively Dark dataset. *CVIU*, 178, 30–42.
 - 竞赛组织者的标注修订与数据划分贡献采用 CC BY 4.0（3LC）。
+
+## AI 辅助过程
+
+> 以下 3 张图片必须是你与 AI 交流的真实截图；请截图后替换为实际文件再提交。
+
+![AI 辅助 1](assets/ai-chat-1.png)
+
+![AI 辅助 2](assets/ai-chat-2.png)
+
+![AI 辅助 3](assets/ai-chat-3.png)
