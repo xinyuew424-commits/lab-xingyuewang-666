@@ -78,6 +78,41 @@ $env:YOLO_CONFIG_DIR = 'D:\develop\v1-config'
   --out results\submission.csv --conf 0.01 --iou 0.7 --imgsz 640
 ```
 
+## 模型辅助复核与评测诊断
+
+本分支新增的模型辅助候选挖掘脚本只生成 CSV 和预览，**不修改任何标签**。未匹配预测可能是误检或漏标；模型漏检 GT 也不能证明标签错误。只允许对人工确认的问题创建独立、版本化的 train 修订；val 仅作只读评估，test 不用于调参。详细边界见 `docs/DATA_REVIEW_PROTOCOL.md`。
+
+```powershell
+# 先从 train 开始；候选必须人工复核
+& $py scripts\mine_review_candidates.py --data-dir D:\v1_work\data\starter_kit `
+  --weights weights\best.pt --split train --out-dir results\review_candidates_train --device 0
+
+# val 仅作只读诊断
+& $py scripts\mine_review_candidates.py --data-dir D:\v1_work\data\starter_kit `
+  --weights weights\best.pt --split val --out-dir results\review_candidates_val --device 0
+
+# 置信度阈值下的 Precision / Recall / F1 operating point（不是 AP50）
+& $py scripts\threshold_sweep.py --data-dir D:\v1_work\data\starter_kit `
+  --weights weights\best.pt --split val --out results\threshold_sweep.csv --device 0
+
+# epoch 9 / epoch 10 配对 Bootstrap；请核对本机 epoch 10 权重路径
+& $py scripts\bootstrap_compare.py --data-dir D:\v1_work\data\starter_kit `
+  --weights-a weights\best.pt --weights-b D:\v1_work\runs\baseline_e10\weights\last.pt `
+  --out results\bootstrap_epoch9_vs10.json --bootstrap 1000 --seed 0 --device 0
+```
+
+Bootstrap 输出是本地 COCO-style AP50 诊断，不是 3LC 官方 evaluator 或 Hub Run。不得把它表述为官方成绩。
+
+## 新增文件
+
+- `scripts/v1_eval_utils.py`：标签加载、推理、IoU、一对一匹配及本地 AP50 诊断。
+- `scripts/mine_review_candidates.py`：模型与标签差异候选挖掘；不修改标签。
+- `scripts/threshold_sweep.py`：阈值 operating-point 分析；不计算 AP50。
+- `scripts/bootstrap_compare.py`：配对图像 Bootstrap 诊断。
+- `tests/test_v1_eval_utils.py`：评测函数单元测试。
+- `docs/DATA_REVIEW_PROTOCOL.md`：数据复核与修订协议。
+- `assets/README.md`：三张真实 AI 对话截图的文件命名要求。
+
 ## 运行演示
 
 ![运行演示](demo.gif)
@@ -129,7 +164,8 @@ $env:YOLO_CONFIG_DIR = 'D:\develop\v1-config'
   - **mAP50 = 0.5849**
   - **mAP50-95 = 0.3558**
   - Precision = 0.6473，Recall = 0.5277
-  - 同一次 10 轮训练的最后一轮（epoch 10）结果为 mAP50 = 0.5868、mAP50-95 = 0.3525；因 mAP50-95 略低，`best.pt` 保留的是 epoch 9。
+  - 同一次 10 轮训练的最后一轮（epoch 10）结果为 mAP50 = 0.5868、mAP50-95 = 0.3525。Ultralytics 默认 fitness 并非只看 mAP50，因此 `best.pt`（epoch 9）与单看 mAP50 最高的 epoch 不一定相同。
+  - epoch 10 的 mAP50 点估计比 epoch 9 高约 0.0026，但尚无配对 Bootstrap 结果，不能据此断言泛化能力提升。
 - 推理速度（验证集，batch=16，RTX 5060 Laptop 8GB）：预处理约 0.84 ms/张、推理约 2.11 ms/张、后处理约 0.92 ms/张（Ultralytics 计时口径）。
 
 每类验证 AP50 / AP50-95：
@@ -172,7 +208,7 @@ $env:YOLO_CONFIG_DIR = 'D:\develop\v1-config'
 
 ## AI 辅助过程
 
-> 以下 3 张图片必须是你与 AI 交流的真实截图；请截图后替换为实际文件再提交。
+> 以下 3 张图片必须是本人真实 AI 交流截图；目前尚未包含，请分别保存为 `assets/ai-chat-1.png`、`assets/ai-chat-2.png`、`assets/ai-chat-3.png` 后再提交，不得合成或伪造。
 
 ![AI 辅助 1](assets/ai-chat-1.png)
 
